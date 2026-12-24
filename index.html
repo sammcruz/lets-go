@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let's Go</title>
+  <meta name="theme-color" content="#6b3fa0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+  <header>
+    <h1>Let's Go</h1>
+    <p id="city"></p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Weather</h2>
+      <div id="weather" class="row"><p class="muted">Loading forecast…</p></div>
+    </section>
+
+    <section>
+      <h2>Events</h2>
+      <p id="events-count" class="muted">Loading agenda…</p>
+      <button id="plan" disabled>✨ Plan my weekend with AI</button>
+      <div id="plan-result"></div>
+      <details>
+        <summary>See all events the AI can choose from</summary>
+        <ul id="events"></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>Open data: Open-Meteo · Ajuntament de Barcelona (CC BY 4.0). AI via Puter.</footer>
+
+  <script src="app.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

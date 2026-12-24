@@ -1,0 +1,21 @@
+:root { --plum: #6b3fa0; --paper: #fbf8f3; --ink: #2b2233; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--paper); color: var(--ink); }
+header { background: var(--plum); color: white; padding: 20px 16px 12px; }
+header h1 { margin: 0; font-size: 1.5rem; }
+header p { margin: 4px 0 0; opacity: .85; }
+main { padding: 8px 16px 24px; max-width: 640px; margin: auto; }
+h2 { font-size: 1.1rem; margin: 20px 0 8px; }
+.row { display: flex; gap: 10px; }
+.card { background: white; border-radius: 12px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); flex: 1; margin-bottom: 10px; }
+.big { font-size: 1.3rem; margin: 6px 0; }
+.muted { color: #776f80; font-size: .9rem; }
+.error { color: #b3261e; }
+.summary { font-weight: 600; }
+.pick { border-left: 4px solid var(--plum); }
+button { width: 100%; padding: 14px; font-size: 1rem; border: 0; border-radius: 12px; background: var(--plum); color: white; margin: 8px 0 12px; }
+button:disabled { opacity: .5; }
+details { margin-top: 12px; }
+ul { padding-left: 18px; }
+li { margin-bottom: 8px; }
+footer { text-align: center; font-size: .75rem; color: #776f80; padding: 16px; }
