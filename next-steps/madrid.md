@@ -1,6 +1,28 @@
-// SOLUTION for the "your city" challenge: Madrid.
-// Copy CITY and getEvents() over the ones in app.js.
+# Next step: make it work for Madrid
 
+The weather request works for any city: you only change the coordinates. The events request is different, because each city publishes its agenda in its own way.
+
+## What you need
+
+- New `CITY` values: latitude `40.42`, longitude `-3.70`.
+- A new `getEvents()` that calls Madrid's open agenda (free, no key):
+  `https://datos.madrid.es/dataset/300107-0-agenda-actividades-eventos/resource/300107-5-agenda-actividades-eventos-json/download/300107-0-agenda-actividades-eventos.json`
+
+## Hints
+
+- The events are in `data["@graph"]`.
+- Each event has `title`, `dtstart`, `dtend`, `event-location`, `free` and `price`.
+- This API has no SQL. It returns the whole agenda (about 2.5 MB), so filter the dates in your code.
+- The footer in `index.html` credits Barcelona. Change it to Ayuntamiento de Madrid (CC BY 4.0).
+
+## Solution
+
+<details>
+<summary>Show the code</summary>
+
+In `app.js`, replace `CITY`, `BCN_AGENDA` and `getEvents()` with this:
+
+```js
 const CITY = {
   name: "Madrid",
   latitude: 40.42,
@@ -33,3 +55,10 @@ async function getEvents(dates) {
       time: e.time,
     }));
 }
+```
+
+</details>
+
+## Other cities
+
+Search for "agenda" on [datos.gob.es](https://datos.gob.es) or on your city's open data portal.

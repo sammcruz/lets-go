@@ -57,20 +57,7 @@ Try these in `app.js`:
 - Change `LIMIT 40` in the SQL, or add `AND addresses_district_name = 'Gràcia'`.
 - Add another weather field from the [Open-Meteo docs](https://open-meteo.com/en/docs), like `wind_speed_10m_max`.
 
-## Challenge: your city
-
-Make the app work for Madrid. You need:
-
-- New `CITY` values: latitude `40.42`, longitude `-3.70`.
-- A new `getEvents()` that calls Madrid's open agenda (free, no key):
-  `https://datos.madrid.es/dataset/300107-0-agenda-actividades-eventos/resource/300107-5-agenda-actividades-eventos-json/download/300107-0-agenda-actividades-eventos.json`
-- Hints: the events are in `data["@graph"]`. Each has `title`, `dtstart`, `dtend`, `event-location`, `free`, `price`. This API has no SQL, so filter the dates in your code.
-
-Solution: [`solutions/madrid.js`](solutions/madrid.js).
-
-Other cities: search for "agenda" on [datos.gob.es](https://datos.gob.es) or your city's open data portal.
-
 ## Data and licences
 
 - Weather: [Open-Meteo](https://open-meteo.com/), free for non-commercial use.
-- Events: Ajuntament de Barcelona and Ayuntamiento de Madrid open data, CC BY 4.0.
+- Events: Ajuntament de Barcelona open data, CC BY 4.0.
