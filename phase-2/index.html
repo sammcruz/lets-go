@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Let's Go</title>
+  <meta name="description" content="Tell it what you feel like doing in Barcelona. It reads the city's whole agenda, the weather and the opening hours, and picks for you.">
+  <meta name="theme-color" content="#101a33">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://js.puter.com/v2/" defer></script>
+</head>
+<body data-sky="cloud">
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="app">
+    <header>
+      <div>
+        <h1>Let's Go</h1>
+        <p id="tagline"></p>
+      </div>
+      <div id="langs" class="segmented" role="group" aria-label="Language"></div>
+    </header>
+
+    <section id="weather" class="weather" aria-live="polite"></section>
+
+    <section>
+      <h2 id="when-title"></h2>
+      <div id="when" class="chips"></div>
+      <div id="custom" class="custom" hidden>
+        <label><span id="from-label"></span><input type="date" id="from"></label>
+        <label><span id="to-label"></span><input type="date" id="to"></label>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="cat-title"></h2>
+      <div id="cats" class="chips"></div>
+    </section>
+
+    <section id="plan" class="plan" aria-live="polite"></section>
+
+    <section>
+      <div class="list-head">
+        <h2 id="count"></h2>
+        <button id="near" class="chip"></button>
+      </div>
+      <p id="note" class="note"></p>
+      <div id="events" class="grid"></div>
+      <button id="more" class="chip more" hidden></button>
+    </section>
+
+    <footer id="footer"></footer>
+  </div>
+
+  <form id="ask" class="ask">
+    <input id="wish" type="text" maxlength="200" autocomplete="off" enterkeyhint="send">
+    <button id="go" type="submit"><span aria-hidden="true">✨</span> <b id="go-label"></b></button>
+  </form>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="i18n.js" defer></script>
+  <script src="hours.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="ai.js" defer></script>
+  <script src="ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Let's Go tests</title>
+<h1>Opening hours tests</h1><pre id="out"></pre>
+<script src="../hours.js"></script>
+<script>
+// Real sentences from the agenda. O = open, C = closed, ? = check. 25 and 26 December 2026 are holidays (Friday and Saturday).
+const CASES = [
+  ["De dimarts a diumenge i festius. Excepte 5 i 6 de gener. Tancat 25 desembre, 26 desembre i 1 gener", { "2026-12-25": "C", "2026-12-26": "C", "2026-12-27": "O", "2026-12-28": "C", "2026-12-29": "O", "2027-01-05": "C" }],
+  ["Dilluns, dimecres, dijous i divendres", { "2026-12-25": "?", "2026-12-28": "O", "2026-12-29": "C" }],
+  ["De dilluns a divendres excepte 24 setembre, 12 octubre, 8 desembre, 25 desembre, 1 gener i 6 gener", { "2026-12-25": "C", "2026-12-27": "C", "2026-12-28": "O", "2027-01-01": "C" }],
+  ["Del 27 de desembre al 4 de gener. Tancat 31 de desembre i 1 de gener", { "2026-12-26": "C", "2026-12-27": "O", "2026-12-31": "C", "2027-01-01": "C", "2027-01-04": "O", "2027-01-05": "C" }],
+  ["Divendres, dissabte i diumenge. Festius obert: 24 de setembre. Festius tancat: 1 i 26 de maig", { "2026-12-27": "O", "2026-12-28": "C", "2026-12-26": "?", "2026-09-24": "O" }],
+  ["Dissabte 26 de desembre", { "2026-12-26": "O", "2027-01-02": "C" }],
+  ["Dissabte excepte 26 desembre", { "2026-12-26": "C", "2027-01-02": "O" }],
+  ["Tots els dies i festius", { "2026-12-25": "O", "2026-12-28": "O" }],
+  ["Tots els dies", { "2026-12-25": "?", "2026-12-28": "O" }],
+  ["Dilluns tancat. De dimarts a diumenge", { "2026-12-28": "C", "2026-12-29": "O" }],
+  ["Primer diumenge de mes", { "2027-01-03": "?", "2027-01-04": "C" }],
+  ["Diumenges i festius", { "2026-12-26": "O", "2026-12-27": "O", "2026-12-29": "C" }],
+  ["De dimarts a diumenge i dilluns festius", { "2026-12-28": "C", "2026-12-29": "O", "2026-10-12": "O" }],
+  ["Cada dia excepte festius, 24 desembre i 31 desembre", { "2026-12-25": "C", "2026-12-28": "O", "2026-12-31": "C" }],
+  ["Dilluns, dimecres, dijous i divendres excepte festius i dies 24 i 31 de desembre. Dies 1 i 6 de gener, tancat", { "2026-12-25": "C", "2026-12-28": "O", "2026-12-31": "C" }],
+  ["De dimarts a diumenge. Tancat: Tots els dilluns 1 de gener 25 de desembre", { "2026-12-25": "C", "2026-12-28": "C", "2026-12-29": "O" }],
+  ["Divendres i vigílies de festius intersetmanals", { "2026-12-26": "C", "2027-01-08": "O" }],
+  ["Consultar programa al web", { "2026-12-28": "?" }],
+];
+const HOURS = [
+  ["de 10.00 h a 14.00 h i de 16.00 h a 21.30 h", "10:00–14:00, 16:00–21:30", 1290], ["a les 11.30 h", "11:30", 690],
+  ["d'11.00 h a 14.00 h", "11:00–14:00", 840], ["de 22.00 h a 03.00 h", "22:00–03:00", 1620], ["Obert 24 hores", "24 h", 1440],
+];
+const lines = []; let bad = 0;
+const check = (ok, text) => { if (!ok) bad++; lines.push((ok ? "ok    " : "WRONG ") + text); };
+for (const [text, days] of CASES) for (const [iso, want] of Object.entries(days)) {
+  const got = { true: "O", false: "C", null: "?" }[openOn(text, iso)];
+  check(got === want, `${iso} want ${want} got ${got}  ${text}`);
+}
+for (const [text, label, end] of HOURS) { const h = readHours(text); check(h?.label === label && h?.end === end, `${text} -> ${h?.label} (${h?.end})`); }
+check(readTimetable('<table><tr><th class="weekdays"></th><th class="hours"></th></tr><tr><td rowspan=2><div><p>Cada dia excepte 24 i 31</p><p>de desembre</p></div></td><td>de 10 h a 12 h</td></tr><tr><td>de 16 h a 18 h</td></tr></table>').map((r) => r.weekdays + "|" + r.hours).join() === "Cada dia excepte 24 i 31 de desembre|de 10 h a 12 h,Cada dia excepte 24 i 31 de desembre|de 16 h a 18 h", "table with a tall cell and a broken sentence");
+check(readHours("Consultar programa al web") === null, "no hours -> null");
+check(isHoliday("2027-03-26") && isHoliday("2027-03-29") && !isHoliday("2027-03-30"), "Easter 2027");
+document.getElementById("out").textContent = `${bad ? bad + " WRONG" : "ALL PASS"} of ${lines.length}\n\n` + lines.join("\n");
+</script>
